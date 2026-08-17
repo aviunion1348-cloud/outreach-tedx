@@ -1,13 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // cpus: 1 keeps the 2GB sandbox from OOM-killing `next build` during static
-  // generation of 509 pages. Safe to remove on Vercel where workers are bigger.
-  experimental: {
-    cpus: 1,
-  },
   reactStrictMode: true,
   images: {
+    // Backgrounds and tabloid plates are pre sized and served as static files,
+    // so the optimizer would only add cost and cold start latency.
     unoptimized: true,
   },
 };
